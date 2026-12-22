@@ -1,6 +1,8 @@
-# Azure OpenAI Banking Assistant with Advanced Guardrails 🏦
+# Banking chatbot with NeMo Guardrails, LangChain and Azure OpenAI
 
-A comprehensive, secure banking assistant powered by Azure OpenAI services with multiple layers of guardrails and security features.
+A notebook that adds guardrails to an LLM banking assistant in layers: a prompt-based check that the question is about banking, a vector-based relevance filter, and NVIDIA NeMo Guardrails rules that block sensitive data and unauthorised requests.
+
+The article behind this repo: [Guardrails: ensuring safe and relevant AI interactions](https://pub.towardsai.net/guardrails-to-ensuring-safe-and-relevant-ai-interactions-from-prompt-based-filtering-to-advanced-8bf37804347a) (Towards AI).
 
 ![Banking Assistant Architecture](https://mermaid.ink/img/pako:eNqNk81OwzAQhF9l5XOJ1GsfgQsHBEIqEhKIA-KQ2pvWUmIH22mhqt-ddZK0DQUEvsSy_c3s7HrXA0-UQAbZJpQGX9YE69h6FVW0iWUuGsNeWWsiw69ksU6llnxHZep84ZwxlSmVMQtZG7avUviUlprSV55aheVFU_GshPFzF_1Axo6DW4LSGleHpeG5YmF4IxPkUvM6TCtYGh0GXkY-xkHFqpBCUQVjFMZqhVbFOQ8K6DD8M7Sb5SU_RviORvQ5nXsLpR7wl1WJvlJJYbkMiFYLixr9ocfH8y0mp3X2NTKft0NA3e3iCVjv9VsMkzNjLDrw7B5OgRSBUJSPwNmKi9rmHjNVfF3xL5Zh-9v5HxesweuI4HV_kKBbfQhZEzgoQ_sdgM2BBaVhksi6gCxSHLKO9CU6HtFNyOq4hKyN2RrWiAVkD_0YUuL1BgjKW8jGFCB7hmxaC1xVPN2E2eCYGtiuFX_AAfm-0T8TQDY7Uk7V-n4NsXzOhr7EJtgm4G8ZlsKr)
 
@@ -84,13 +86,14 @@ graph TD
 
 ```bash
 # Clone repository
-git clone https://github.com/subrata-samanta/chatbot-guardrails
+git clone https://github.com/subrata-samanta/Chatbot-NeMo-Guardrails.git
+cd Chatbot-NeMo-Guardrails
 
 # Install dependencies
 pip install -r requirements.txt
 
 # Configure environment
-cp .env.example .env
+cp .env_example .env
 ```
 
 ## 🚀 Usage
@@ -111,8 +114,8 @@ print(final_guardrails_chain.invoke({
 
 1. Set up Azure OpenAI credentials in `.env`:
 ```
-AZURE_ENDPOINT=<your-endpoint>
-AZURE_API_KEY=<your-api-key>
+api_base=<your-endpoint>
+api_key=<your-api-key>
 ```
 
 2. Configure model deployments:
@@ -123,3 +126,8 @@ config = AzureConfig(
 )
 ```
 
+## Related projects
+
+- [Langgraph_AML_Detection](https://github.com/subrata-samanta/Langgraph_AML_Detection): anti-money-laundering workflow in LangGraph
+- [MedReason-LLM-QLoRA-Fine-Tuning](https://github.com/subrata-samanta/MedReason-LLM-QLoRA-Fine-Tuning): Phi-2 fine-tuned on medical reasoning data with LoRA adapters
+- [Self-Healing-RAG](https://github.com/subrata-samanta/Self-Healing-RAG): corrective RAG with HyDE, reranking and web-search fallback
